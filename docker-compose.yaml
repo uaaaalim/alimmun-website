@@ -1,17 +1,15 @@
 services:
-  website:
-    image: ghcr.io/uaaaalim/alimmun-website:latest
+  alimmun.com:
+    build: .
     restart: unless-stopped
-    container_name: alimmun.com:frontend
+    container_name: alimmun.com
 
     env_file:
       - path: .env.production
         required: false
 
     networks:
-      proxy:
-        aliases:
-          - alimmun-website
+      - proxy
 
     security_opt:
       - no-new-privileges:true
